@@ -1,0 +1,436 @@
+/* ============================================
+   RESET & BASE STYLES
+   ============================================ */
+   * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f5f5f5;
+    color: #333;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  
+  /* ============================================
+     HEADER
+     ============================================ */
+  .top-bar {
+    background: linear-gradient(135deg, #ff9966 0%, #ff8c42 100%);
+    padding: 1.2rem 2rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  
+  .header-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  
+  #status-prova {
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: #fff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+  
+  .aluno-info {
+    display: flex;
+    gap: 2rem;
+    flex-wrap: wrap;
+  }
+  
+  .aluno-info span {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: rgba(255, 255, 255, 0.95);
+  }
+  
+  /* ============================================
+     MAIN LAYOUT
+     ============================================ */
+  main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem;
+    min-height: calc(100vh - 100px);
+  }
+  
+  .hidden {
+    display: none !important;
+  }
+  
+  /* ============================================
+     CARDS
+     ============================================ */
+  .card {
+    background: #fff;
+    border-radius: 8px;
+    padding: 2.5rem;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+    width: 100%;
+  }
+  
+  /* ============================================
+     CADASTRO
+     ============================================ */
+  #cadastro .card h2 {
+    font-size: 1.8rem;
+    color: #333;
+    margin-bottom: 2rem;
+    font-weight: 600;
+  }
+  
+  label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+    color: #555;
+    font-size: 0.95rem;
+    margin-top: 1.5rem;
+  }
+  
+  input[type="text"] {
+    width: 100%;
+    padding: 0.875rem;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    color: #333;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+  
+  input[type="text"]:focus {
+    outline: none;
+    border-color: #ff8c42;
+    box-shadow: 0 0 0 3px rgba(255, 140, 66, 0.1);
+  }
+  
+  #cadastro button {
+    width: 100%;
+    padding: 1rem;
+    background: #ff8c42;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 2rem;
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+  
+  #cadastro button:hover {
+    background: #ff7a2e;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(255, 140, 66, 0.3);
+  }
+  
+  #cadastro button:active {
+    transform: translateY(0);
+  }
+  
+  /* ============================================
+     PROVA
+     ============================================ */
+  #prova .card {
+    background: #fafafa;
+  }
+  
+  #titulo-questao {
+    font-size: 1.3rem;
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 2px solid #ff8c42;
+  }
+  
+  #texto-questao {
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #444;
+    margin-bottom: 2rem;
+    text-align: justify;
+  }
+  
+  /* ============================================
+     ALTERNATIVAS (Círculos como na imagem)
+     ============================================ */
+  #alternativas {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  
+  /* Estilo base para alternativas (será aplicado via JS) */
+  .alternativa {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.25rem;
+    background: #fff;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-size: 1rem;
+    color: #444;
+    line-height: 1.6;
+  }
+  
+  .alternativa:hover {
+    background: #f9f9f9;
+    border-color: #ff8c42;
+  }
+  
+  .alternativa.selecionada {
+    background: #fff4ed;
+    border-color: #ff8c42;
+  }
+  
+  .alternativa-letra {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 50%;
+    border: 2px solid #666;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: #666;
+    transition: all 0.3s ease;
+  }
+  
+  .alternativa.selecionada .alternativa-letra {
+    background: #333;
+    border-color: #333;
+    color: #fff;
+  }
+  
+  /* ============================================
+     NAVEGAÇÃO
+     ============================================ */
+  .navegacao {
+    display: flex;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e0e0e0;
+  }
+  
+  .navegacao button {
+    flex: 1;
+    padding: 0.875rem 1.5rem;
+    background: #333;
+    border: none;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+  
+  .navegacao button:hover {
+    background: #444;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .navegacao button:active {
+    transform: translateY(0);
+  }
+  
+  /* ============================================
+     RESULTADO
+     ============================================ */
+  #resultado .card {
+    text-align: center;
+  }
+  
+  #resultado h2 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 2rem;
+    font-weight: 600;
+  }
+  
+  #nota {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #ff8c42;
+    margin: 1.5rem 0;
+  }
+  
+  #graficoDesempenho {
+    margin: 2rem auto;
+    display: block;
+    max-width: 100%;
+  }
+  
+  #porcentagem-texto {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: #555;
+    margin: 1rem 0 2.5rem;
+  }
+  
+  #resultado h3 {
+    font-size: 1.5rem;
+    color: #333;
+    margin: 2.5rem 0 1.5rem;
+    text-align: left;
+    font-weight: 600;
+    padding-bottom: 0.75rem;
+    border-bottom: 2px solid #ff8c42;
+  }
+  
+  #lista-erros {
+    text-align: left;
+    margin-bottom: 2rem;
+  }
+  
+  /* Estilo para itens de erro (aplicado via JS) */
+  .item-erro {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-left: 4px solid #ff6b6b;
+    border-radius: 6px;
+    padding: 1.25rem;
+    margin-bottom: 1rem;
+  }
+  
+  .item-erro h4 {
+    color: #333;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+  
+  .item-erro p {
+    color: #666;
+    font-size: 0.95rem;
+    line-height: 1.6;
+  }
+  
+  .item-acerto {
+    border-left-color: #51cf66;
+  }
+  
+  .resultado-acoes {
+    margin-top: 2.5rem;
+  }
+  
+  .resultado-acoes button {
+    padding: 1rem 2.5rem;
+    background: #333;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+  }
+  
+  .resultado-acoes button:hover {
+    background: #444;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  }
+  
+  .resultado-acoes button:active {
+    transform: translateY(0);
+  }
+  
+  /* ============================================
+     RESPONSIVE
+     ============================================ */
+  @media (max-width: 768px) {
+    main {
+      padding: 2rem 1rem;
+    }
+  
+    .card {
+      padding: 1.75rem;
+    }
+  
+    .top-bar {
+      padding: 1rem;
+    }
+  
+    .header-content {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+  
+    .aluno-info {
+      gap: 1rem;
+    }
+  
+    #cadastro .card h2 {
+      font-size: 1.5rem;
+    }
+  
+    #titulo-questao {
+      font-size: 1.15rem;
+    }
+  
+    #texto-questao {
+      font-size: 1rem;
+    }
+  
+    #resultado h2 {
+      font-size: 1.6rem;
+    }
+  
+    #nota {
+      font-size: 2rem;
+    }
+  
+    .navegacao {
+      flex-direction: column;
+    }
+  
+    .alternativa {
+      padding: 0.875rem 1rem;
+    }
+  
+    .alternativa-letra {
+      width: 32px;
+      height: 32px;
+      min-width: 32px;
+      font-size: 0.9rem;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .aluno-info {
+      width: 100%;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+  
+    .card {
+      padding: 1.5rem;
+    }
+  }

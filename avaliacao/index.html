@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistema de Avaliação</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header class="top-bar">
+    <div class="header-content">
+      <span id="status-prova"></span>
+      <div class="aluno-info">
+        <span id="nome-aluno"></span>
+        <span id="serie-aluno"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- TELA DE CADASTRO -->
+  <main id="cadastro">
+    <div class="card">
+      <h2>Cadastro do Aluno</h2>
+
+      <label>Nome do aluno</label>
+      <input type="text" id="inputNome">
+
+      <label>Série</label>
+      <input type="text" id="inputSerie">
+
+      <button onclick="iniciarProva()">Iniciar Prova</button>
+    </div>
+  </main>
+
+  <!-- TELA DA PROVA -->
+  <main id="prova" class="hidden">
+    <div class="card">
+      <h3 id="titulo-questao"></h3>
+      <p id="texto-questao"></p>
+
+      <div id="alternativas"></div>
+
+      <div class="navegacao">
+        <button onclick="anterior()">Anterior</button>
+        <button onclick="proxima()">Próxima</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- TELA DE RESULTADO -->
+  <main id="resultado" class="hidden">
+    <div class="card">
+
+      <h2>Resultado da Prova</h2>
+
+      <p id="nota"></p>
+
+      <!-- GRÁFICO -->
+      <canvas id="graficoDesempenho" width="280" height="280"></canvas>
+      <p id="porcentagem-texto"></p>
+
+      <h3>Revisão das questões</h3>
+      <div id="lista-erros"></div>
+
+      <div class="resultado-acoes">
+        <button onclick="refazerProva()">Refazer Prova</button>
+      </div>
+
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
