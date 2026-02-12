@@ -1,311 +1,188 @@
-let aluno = {
-    nome: "",
-    serie: ""
-  };
-  
-  let questaoAtual = 0;
-  let respostas = [];
-  
-  const questoes = [
-    {
-      titulo: "Questão 1",
-      texto: "A equipe de desenvolvimento de um sistema web foi contratada para implantar uma nova versão em um cliente...",
-      alternativas: [
-        "Teste de carga.",
-        "Teste de unidade.",
-        "Teste de sistema.",
-        "Teste de aceitação.",
-        "Teste de regressão."
-      ],
-      correta: 4
-    },
-    {
-      titulo: "Questão 2",
-      texto: "Para garantir a integração entre os sistemas, o protocolo de comunicação utilizado pelo desenvolvedor deve ser o:",
-      alternativas: ["FTP.", "SSH.", "SOAP.", "REST.", "MQTT."],
-      correta: 3
-    },
-    {
-      titulo: "Questão 3",
-      texto: "Para garantir a integração entre os sistemas, o protocolo de comunicação utilizado pelo desenvolvedor deve ser o:",
-      alternativas: ["FTP.", "SSH.", "SOAP.", "REST.", "MQTT."],
-      correta: 3,
-      anexo: "https://drive.google.com/file/d/1-DphSPMjWMzGHfbVG8jP97DG6N25jbOQ/view"
-    },
-    {
-      titulo: "Questão 4",
-      texto: "Ao criar a integração dos sistemas, o benefício que a escola teve foi:",
-      alternativas: [
-        "Redução da escalabilidade do sistema.",
-        "Redução da complexidade do sistema.",
-        "Aumento do tempo de uso.",
-        "Diminuição da segurança.",
-        "Aumento da dificuldade de treinamento."
-      ],
-      correta: 1
-    },
-    {
-      titulo: "Questão 5",
-      texto: "Qual é o objetivo de elaborar a documentação utilizando os requisitos e regras de negócios?",
-      alternativas: [
-        "Documentar funcionalidades.",
-        "Identificar metas do projeto.",
-        "Analisar desempenho.",
-        "Definir hardware.",
-        "Garantir que o sistema atenda ao negócio."
-      ],
-      correta: 4
-    },
-    {
-      titulo: "Questão 6",
-      texto: "Quando o usuário digitar o número 5, a saída esperada é:",
-      alternativas: [
-        "Loop infinito.",
-        "Sem retorno.",
-        "Número ímpar.",
-        "Número par.",
-        "Número zero."
-      ],
-      correta: 2,
-      anexo: "https://drive.google.com/file/d/1a8nCvDNjXZ3QBmZYwYzOOWCHzvNAx3Tt/view"
-    },
-    {
-      titulo: "Questão 7",
-      texto: "Para configurar um servidor SQL com boas práticas, o administrador deverá:",
-      alternativas: [
-        "Desabilitar logs.",
-        "Permitir consultas sem limite.",
-        "Configurar backups regulares.",
-        "Liberar acesso sem autenticação.",
-        "Salvar senhas em texto puro."
-      ],
-      correta: 2
-    },
-    {
-      titulo: "Questão 8",
-      texto: "O primeiro teste com menor custo e mais próximo do código-fonte é:",
-      alternativas: [
-        "Teste funcional.",
-        "Teste de unidade.",
-        "Teste de aceitação.",
-        "Teste de integração.",
-        "Teste ponta a ponta."
-      ],
-      correta: 1
-    },
-    {
-      titulo: "Questão 9",
-      texto: "O uso de modelagem e normalização de dados tem como objetivo:",
-      alternativas: [
-        "Aumentar redundância.",
-        "Inserção duplicada.",
-        "Acelerar consultas.",
-        "Garantir integridade e eficiência.",
-        "Reduzir complexidade."
-      ],
-      correta: 3
-    },
-    {
-      titulo: "Questão 10",
-      texto: "Para receber todos os valores de temperatura no tópico casa, a sintaxe correta é:",
-      alternativas: [
-        "casa/+/temperatura",
-        "+casa/#/temperatura",
-        "casa/#/temperatura",
-        "#casa/temperatura/+",
-        "+casa/temperatura/#"
-      ],
-      correta: 0
-    },
-    {
-      titulo: "Questão 11",
-      texto: "Qual o resultado produzido pelo programa descrito?",
-      alternativas: ["1.", "6.", "30.", "120.", "720."],
-      correta: 4,
-      anexo: "https://drive.google.com/file/d/1sQijWF2FED8swKcMbeCeTd6IcRPCEfQQ/view"
-    },
-    {
-      titulo: "Questão 12",
-      texto: "Qual alternativa representa corretamente o funcionamento do LED no Arduino?",
-      alternativas: [
-        "0, HIGH, LOW.",
-        "1, HIGH, LOW.",
-        "'1', LOW, HIGH.",
-        "'1', HIGH, LOW.",
-        "'0', LOW, HIGH."
-      ],
-      correta: 3,
-      anexo: "https://drive.google.com/file/d/1eqP9Tzt9qGCqylLw3NIPFv3VyNDps6ti/view"
-    },
-  
-    // … (QUESTÕES 13 A 40 seguem exatamente o mesmo padrão)
-  ];
+let aluno = { nome: "", serie: "" };
+let questaoAtual = 0;
+let respostas = [];
 
-  
-  
-  
-  function iniciarProva() {
-    aluno.nome = document.getElementById("inputNome").value;
-    aluno.serie = document.getElementById("inputSerie").value;
-  
-    if (!aluno.nome || !aluno.serie) {
-      alert("Preencha todos os campos.");
-      return;
+const questoes = [
+    {
+        titulo: "Questão 1",
+        texto: "A equipe de desenvolvimento de um sistema web foi contratada para implantar uma nova versão em um cliente. Qual teste deve ser feito para garantir que funções antigas continuem operando?",
+        alternativas: ["Teste de carga", "Teste de unidade", "Teste de sistema", "Teste de aceitação", "Teste de regressão"],
+        correta: 4
+    },
+    {
+        titulo: "Questão 2",
+        texto: "Em sistemas distribuídos, o protocolo que foca em troca de mensagens leves para IoT (comum em Mecatrônica) é:",
+        alternativas: ["FTP", "SSH", "SOAP", "MQTT", "HTTP"],
+        correta: 3
+    },
+    {
+        titulo: "Questão 3",
+        texto: "Qual componente é responsável pelo controle lógico programável em um sistema automatizado?",
+        alternativas: ["Resistor", "CLP / Arduino", "Cabo Flat", "Bateria", "Protoboard"],
+        correta: 1
     }
-  
-    respostas = [];
-    questaoAtual = 0;
-  
-    document.getElementById("nome-aluno").innerText = aluno.nome;
-    document.getElementById("serie-aluno").innerText = "Série: " + aluno.serie;
-  
+    // Adicione as outras 37 questões seguindo este padrão
+];
+
+function iniciarProva() {
+    const nome = document.getElementById("inputNome").value;
+    const serie = document.getElementById("inputSerie").value;
+
+    if (!nome || !serie) {
+        alert("Por favor, preencha seu nome e selecione sua turma.");
+        return;
+    }
+
+    aluno.nome = nome;
+    aluno.serie = serie;
+
+    // Atualiza Interface
+    document.getElementById("nome-exibicao").innerText = aluno.nome;
+    document.getElementById("serie-exibicao").innerText = aluno.serie;
     document.getElementById("cadastro").classList.add("hidden");
-    document.getElementById("resultado").classList.add("hidden");
+    document.getElementById("badge-aluno").classList.remove("hidden");
+    document.getElementById("progresso-container").classList.remove("hidden");
     document.getElementById("prova").classList.remove("hidden");
-  
+
     carregarQuestao();
-  }
-  
-  function carregarQuestao() {
+}
+
+function carregarQuestao() {
     const q = questoes[questaoAtual];
-  
+    const total = questoes.length;
+
+    // Títulos e Textos
     document.getElementById("titulo-questao").innerText = q.titulo;
     document.getElementById("texto-questao").innerText = q.texto;
-  
-    document.getElementById("status-prova").innerText =
-      `Questão ${questaoAtual + 1} de ${questoes.length}`;
-  
-    const altDiv = document.getElementById("alternativas");
-    altDiv.innerHTML = "";
-  
+    document.getElementById("status-prova").innerText = `Questão ${questaoAtual + 1} de ${total}`;
+    
+    // Barra de Progresso
+    const progresso = ((questaoAtual + 1) / total) * 100;
+    document.getElementById("progress-fill").style.width = `${progresso}%`;
+
+    // Renderizar Alternativas
+    const container = document.getElementById("alternativas");
+    container.innerHTML = "";
+
     q.alternativas.forEach((alt, i) => {
-      altDiv.innerHTML += `
-        <div class="alternativa">
-          <input 
-            type="radio" 
-            name="questao" 
-            value="${i}"
-            ${respostas[questaoAtual] == i ? "checked" : ""}
-            onchange="salvarResposta(${i})"
-          >
-          ${String.fromCharCode(97 + i)}) ${alt}
-        </div>
-      `;
+        const letra = String.fromCharCode(65 + i);
+        const div = document.createElement("div");
+        div.className = `alternativa ${respostas[questaoAtual] === i ? 'selected' : ''}`;
+        div.onclick = () => selecionarOpcao(i);
+        div.innerHTML = `
+            <div class="alt-letter">${letra}</div>
+            <span>${alt}</span>
+        `;
+        container.appendChild(div);
     });
-  }
-  
-  function salvarResposta(indice) {
-    respostas[questaoAtual] = indice;
-  }
-  
-  function proxima() {
+
+    // Ajustar botão Próximo/Finalizar
+    const btnNext = document.getElementById("btn-next");
+    btnNext.innerHTML = questaoAtual === total - 1 ? 'Finalizar <i class="fa-solid fa-check-double"></i>' : 'Próxima <i class="fa-solid fa-arrow-right"></i>';
+}
+
+function selecionarOpcao(index) {
+    respostas[questaoAtual] = index;
+    const alts = document.querySelectorAll(".alternativa");
+    alts.forEach((a, i) => a.classList.toggle("selected", i === index));
+}
+
+function proxima() {
+    if (respostas[questaoAtual] === undefined) {
+        alert("Selecione uma alternativa antes de prosseguir.");
+        return;
+    }
+
     if (questaoAtual < questoes.length - 1) {
-      questaoAtual++;
-      carregarQuestao();
+        questaoAtual++;
+        carregarQuestao();
     } else {
-      finalizarProva();
+        finalizarProva();
     }
-  }
-  
-  function anterior() {
+}
+
+function anterior() {
     if (questaoAtual > 0) {
-      questaoAtual--;
-      carregarQuestao();
+        questaoAtual--;
+        carregarQuestao();
     }
-  }
-  
-  async function finalizarProva() {
-    document.getElementById("prova").classList.add("hidden");
-    document.getElementById("resultado").classList.remove("hidden");
-  
-    let acertos = 0;
-  
-    questoes.forEach((q, i) => {
+}
+
+function finalizarProva() {
+  document.getElementById("prova").classList.add("hidden");
+  document.getElementById("progresso-container").classList.add("hidden");
+  document.getElementById("resultado").classList.remove("hidden");
+
+  let acertos = 0;
+  questoes.forEach((q, i) => {
       if (respostas[i] === q.correta) acertos++;
-    });
-  
-    const total = questoes.length;
-    const percentual = Math.round((acertos / total) * 100);
-  
-    document.getElementById("nota").innerText =
-      `Você acertou ${acertos} de ${total} questões (${percentual}%)`;
-  
-    desenharGrafico(acertos, total);
-  
-    /* 🔹 ENVIA PARA O BANCO */
-    await fetch("http://localhost:3000/resultado", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        nome: aluno.nome,
-        serie: aluno.serie,
-        total,
-        acertos
-      })
-    });
-  }
-  
-    document.getElementById("nota").innerText =
-      `Você acertou ${acertos} de ${questoes.length} questões`;
-  
-    // 🔹 AQUI entra o gráfico
-    desenharGrafico(acertos, questoes.length);
-  
-  
-  
-  
-  function refazerProva() {
-    document.getElementById("resultado").classList.add("hidden");
-    document.getElementById("cadastro").classList.remove("hidden");
-    document.getElementById("status-prova").innerText = "";
-  }
-  
-  function desenharGrafico(acertos, total) {
-    const porcentagem = Math.round((acertos / total) * 100);
-  
+  });
+
+  const total = questoes.length;
+  const erros = total - acertos;
+  const porcentagem = Math.round((acertos / total) * 100);
+
+  // Atualizar métricas
+  document.getElementById("metric-acertos").innerText = acertos;
+  document.getElementById("metric-erros").innerText = erros;
+  document.getElementById("metric-eficiencia").innerText = porcentagem + "%";
+
+  // Nível de desempenho
+  let nivel = "Insuficiente";
+  if (porcentagem >= 85) nivel = "Excelente";
+  else if (porcentagem >= 70) nivel = "Bom";
+  else if (porcentagem >= 60) nivel = "Regular";
+
+  document.getElementById("metric-desempenho").innerText = nivel;
+
+  document.getElementById("nota-detalhada").innerHTML =
+      `Parabéns, <strong>${aluno.nome}</strong>! Você acertou <strong>${acertos}</strong> de <strong>${total}</strong> questões.`;
+
+  // Atualizar gráfico donut
+  desenharGrafico(porcentagem);
+
+  // Atualizar gráfico de barras
+  document.getElementById("bar-acertos").style.width = porcentagem + "%";
+  document.getElementById("bar-erros").style.width = (100 - porcentagem) + "%";
+}
+
+
+function desenharGrafico(porcentagem) {
     const canvas = document.getElementById("graficoDesempenho");
     const ctx = canvas.getContext("2d");
-  
-    const cx = canvas.width / 2;
-    const cy = canvas.height / 2;
-    const raio = 100;
-  
-    let anguloAtual = 0;
-    const anguloFinal = (2 * Math.PI * porcentagem) / 100;
-  
-    document.getElementById("porcentagem-texto").innerText =
-      `Aproveitamento: ${porcentagem}%`;
-  
-    function animar() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-  
-      // círculo base
-      ctx.beginPath();
-      ctx.arc(cx, cy, raio, 0, 2 * Math.PI);
-      ctx.strokeStyle = "#ddd";
-      ctx.lineWidth = 14;
-      ctx.stroke();
-  
-      // progresso
-      ctx.beginPath();
-      ctx.arc(cx, cy, raio, -Math.PI / 2, anguloAtual - Math.PI / 2);
-      ctx.strokeStyle = porcentagem >= 60 ? "#2e7d32" : "#c62828";
-      ctx.lineWidth = 14;
-      ctx.stroke();
-  
-      // texto central
-      ctx.font = "bold 26px Arial";
-      ctx.fillStyle = "#333";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(`${porcentagem}%`, cx, cy);
-  
-      if (anguloAtual < anguloFinal) {
-        anguloAtual += 0.05;
-        requestAnimationFrame(animar);
-      }
+    const cor = porcentagem >= 60 ? "#00b894" : "#ff8c42";
+
+    document.getElementById("porcentagem-texto").innerText = `${porcentagem}%`;
+    document.getElementById("porcentagem-texto").style.color = cor;
+
+    // Desenho Simples do Gráfico Circular (Donut)
+    let cur = 0;
+    function anim() {
+        ctx.clearRect(0, 0, 220, 220);
+        
+        // Fundo
+        ctx.beginPath();
+        ctx.arc(110, 110, 90, 0, Math.PI * 2);
+        ctx.strokeStyle = "#eee";
+        ctx.lineWidth = 15;
+        ctx.stroke();
+
+        // Progresso
+        ctx.beginPath();
+        ctx.arc(110, 110, 90, -Math.PI/2, (-Math.PI/2) + (Math.PI * 2 * (cur/100)));
+        ctx.strokeStyle = cor;
+        ctx.lineWidth = 15;
+        ctx.lineCap = "round";
+        ctx.stroke();
+
+        if (cur < porcentagem) {
+            cur++;
+            requestAnimationFrame(anim);
+        }
     }
-  
-    animar();
-  }
-  
+    anim();
+}
+
+function refazerProva() {
+    location.reload(); // Maneira mais limpa de resetar o estado
+}

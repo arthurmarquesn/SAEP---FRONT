@@ -1,76 +1,135 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sistema de Avaliação</title>
-  <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Avaliação Técnica | IDEV-3 & IMEC-3</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <!-- HEADER -->
-  <header class="top-bar">
-    <div class="header-content">
-      <span id="status-prova"></span>
-      <div class="aluno-info">
-        <span id="nome-aluno"></span>
-        <span id="serie-aluno"></span>
-      </div>
-    </div>
-  </header>
+    <header class="top-bar">
+        <div class="header-content">
+            <div class="brand">
+                <i class="fa-solid fa-microchip"></i>
+                <span>SENAI<strong> - SAEP</strong></span>
+            </div>
+            <div id="progresso-container" class="hidden">
+                <div class="progress-wrapper">
+                    <div class="progress-bar"><div id="progress-fill"></div></div>
+                </div>
+                <span id="status-prova">Questão 1 de 12</span>
+            </div>
+            <div class="aluno-badge hidden" id="badge-aluno">
+                <i class="fa-solid fa-user-circle"></i>
+                <div class="aluno-detalhes">
+                    <strong id="nome-exibicao">---</strong>
+                    <span id="serie-exibicao">---</span>
+                </div>
+            </div>
+        </div>
+    </header>
 
-  <!-- TELA DE CADASTRO -->
-  <main id="cadastro">
-    <div class="card">
-      <h2>Cadastro do Aluno</h2>
+    <main class="container">
+        <section id="cadastro" class="screen">
+            <div class="card animate-in">
+                <div class="card-header">
+                    <h2>Portal de Avaliação</h2>
+                    <p>Identifique-se para liberar o acesso ao sistema.</p>
+                </div>
+                <div class="input-group">
+                    <label for="inputNome">Nome do Aluno</label>
+                    <input type="text" id="inputNome" placeholder="Digite seu nome completo">
+                </div>
+                <div class="input-group">
+                    <label for="inputSerie">Série / Turma</label>
+                    <select id="inputSerie">
+                        <option value="" disabled selected>Selecione sua turma</option>
+                        <option value="IDEV-3">IDEV-3 (Desenvolvimento de Sistemas)</option>
+                        <option value="IMEC-3">IMEC-3 (Mecatrônica)</option>
+                    </select>
+                </div>
+                <button onclick="iniciarProva()" class="btn-primary">
+                    Iniciar Avaliação <i class="fa-solid fa-play"></i>
+                </button>
+            </div>
+        </section>
 
-      <label>Nome do aluno</label>
-      <input type="text" id="inputNome">
+        <section id="prova" class="screen hidden">
+            <div class="card">
+                <div class="question-header">
+                    <span class="category-tag">Conhecimento Técnico</span>
+                    <h3 id="titulo-questao">Questão 01</h3>
+                </div>
+                <p id="texto-questao" class="question-text"></p>
 
-      <label>Série</label>
-      <input type="text" id="inputSerie">
+                <div id="alternativas" class="options-grid">
+                    </div>
 
-      <button onclick="iniciarProva()">Iniciar Prova</button>
-    </div>
-  </main>
+                <footer class="navegacao">
+                    <button onclick="anterior()" class="btn-secondary">
+                        <i class="fa-solid fa-arrow-left"></i> Anterior
+                    </button>
+                    <button onclick="proxima()" class="btn-primary" id="btn-next">
+                        Próxima <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </footer>
+            </div>
+        </section>
 
-  <!-- TELA DA PROVA -->
-  <main id="prova" class="hidden">
-    <div class="card">
-      <h3 id="titulo-questao"></h3>
-      <p id="texto-questao"></p>
+        <section id="resultado" class="screen hidden">
+          <div class="card result-card animate-in">
+              <h2>Resultado Final</h2>
+      
+              <!-- MÉTRICAS RÁPIDAS -->
+              <div class="metrics-grid">
+                  <div class="metric-box">
+                      <span id="metric-acertos">0</span>
+                      <small>Acertos</small>
+                  </div>
+                  <div class="metric-box">
+                      <span id="metric-erros">0</span>
+                      <small>Erros</small>
+                  </div>
+                  <div class="metric-box">
+                      <span id="metric-eficiencia">0%</span>
+                      <small>Eficiência</small>
+                  </div>
+                  <div class="metric-box">
+                      <span id="metric-desempenho">---</span>
+                      <small>Nível</small>
+                  </div>
+              </div>
+      
+              <!-- GRÁFICO PRINCIPAL -->
+              <div class="chart-box">
+                  <canvas id="graficoDesempenho" width="220" height="220"></canvas>
+                  <div class="chart-info">
+                      <span id="porcentagem-texto">0%</span>
+                      <small>Aproveitamento</small>
+                  </div>
+              </div>
+      
+              <!-- GRÁFICO DE BARRA -->
+              <div class="bar-chart">
+                  <div class="bar acertos-bar" id="bar-acertos"></div>
+                  <div class="bar erros-bar" id="bar-erros"></div>
+              </div>
+      
+              <p id="nota-detalhada"></p>
+      
+              <div class="resultado-acoes">
+                  <button onclick="refazerProva()" class="btn-outline">
+                      <i class="fa-solid fa-rotate-left"></i> Reiniciar
+                  </button>
+              </div>
+          </div>
+      </section>
+      
+    </main>
 
-      <div id="alternativas"></div>
-
-      <div class="navegacao">
-        <button onclick="anterior()">Anterior</button>
-        <button onclick="proxima()">Próxima</button>
-      </div>
-    </div>
-  </main>
-
-  <!-- TELA DE RESULTADO -->
-  <main id="resultado" class="hidden">
-    <div class="card">
-
-      <h2>Resultado da Prova</h2>
-
-      <p id="nota"></p>
-
-      <!-- GRÁFICO -->
-      <canvas id="graficoDesempenho" width="280" height="280"></canvas>
-      <p id="porcentagem-texto"></p>
-
-      <h3>Revisão das questões</h3>
-      <div id="lista-erros"></div>
-
-      <div class="resultado-acoes">
-        <button onclick="refazerProva()">Refazer Prova</button>
-      </div>
-
-    </div>
-  </main>
-
-  <script src="script.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
